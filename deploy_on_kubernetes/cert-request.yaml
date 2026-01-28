@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ds-tls-cert
+  namespace: dataspace
+spec:
+  secretName: letsencrypt-prod # The secret where the cert will be stored
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - dataspace.fbk.eu # Change to your domain

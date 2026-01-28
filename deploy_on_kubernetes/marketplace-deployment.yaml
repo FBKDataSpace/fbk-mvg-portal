@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketplace-deployment
+  namespace: dataspace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: marketplace
+  template:
+    metadata:
+      labels:
+        app: marketplace
+    spec:
+      containers:
+        - name: marketplace
+          #imagePullPolicy: Never # For using local image
+          imagePullPolicy: Always # For pulling from Docker Hub
+          image: digitaljazz/aftefds-marketplace:v6 # Change to your image, I'm using personal docker hub repo atm
+          ports:
+            - containerPort: 8000
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketplace-service
+  namespace: dataspace
+spec:
+  selector:
+    app: marketplace
+  #type: LoadBalancer # if using cloud Kubernetes
+  #type: NodePort # if testing on local Kubernetes
+  ports:
+    - port: 80
+      targetPort: 8000
+      #nodePort: 30080 # Access locally on localhost:30080 before enabling ingress
