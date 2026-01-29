@@ -9,6 +9,10 @@
   --brand-violet: #b900ff;
   --brand-gaia-x-blue: #283375;
 
+  --brand-fbk: #1254a2;
+  --brand-fbk-header: #ebf4ff;
+  --brand-fbk-grey: #a19e9e;
+
   --brand-gradient: linear-gradient(
     to right bottom,
     var(--brand-blue-light),

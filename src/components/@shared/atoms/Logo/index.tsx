@@ -1,6 +1,8 @@
 import { ReactElement } from 'react'
-import LogoAsset from '@images/pontusx_logo_horizontal.svg'
-import LogoAssetSmall from '@images/pontusx_logo.svg'
+// import LogoAsset from '@images/pontusx_logo_horizontal.svg'
+// import LogoAssetSmall from '@images/pontusx_logo.svg'
+import LogoAsset from '@images/FBK_Logo_Horizontal_colour.svg'
+import LogoAssetSmall from '@images/FBK_Logo_Vertical_white.svg'
 import styles from './index.module.css'
 
 export default function Logo(): ReactElement {

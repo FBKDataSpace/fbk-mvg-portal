@@ -57,7 +57,7 @@ This provides an overview of the project structure, and points out specific chan
 
 #### Logos
 
-- **File**: `components/shared/atoms/logo/index.ts`
+- **File**: `src/components/shared/atoms/logo/index.ts`
   - **Description**: Edit this file to update the logos' paths.
 
 #### Styles
@@ -71,7 +71,7 @@ This provides an overview of the project structure, and points out specific chan
 
 - **Folder**: `src/components/header`
   - **Description**: Edit this folder to make changes to the headers.
-- **Folder**: `src/components/footer`
+- **Folder**: `src/components/footer/Footer.tsx`
   - **Description**: Edit this folder to make changes to the footers.
 
 #### Buttons
