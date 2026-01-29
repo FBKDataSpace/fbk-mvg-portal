@@ -3,7 +3,8 @@
   padding-bottom: calc(var(--spacer) / 2);
   text-align: center;
   color: var(--footer-font-color);
-  background: var(--footer-background-color);
+  /*background: var(--footer-background-color);*/
+  background: var(--brand-fbk);
   font-size: var(--font-size-small);
 }
 
@@ -23,6 +24,8 @@
 }
 
 .main {
+  width: 50%;
+  height: 50%;
   margin-top: auto;
   position: relative;
   text-align: left;

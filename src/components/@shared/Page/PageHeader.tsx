@@ -1,11 +1,11 @@
 import SearchBar from '@components/Header/SearchBar'
 import BrandLogo from '@images/pontusx_logo_horizontal.svg'
+import GaiaXLogo from '@images/gaia-x-logo-default.svg'
 import Markdown from '@shared/Markdown'
 import classNames from 'classnames/bind'
 import { ReactElement } from 'react'
 import NetworkStatus from '../NetworkStatus'
 import styles from './PageHeader.module.css'
-import Button from '../atoms/Button'
 
 const cx = classNames.bind(styles)
 
@@ -31,19 +31,11 @@ export default function PageHeader({
     <header className={styleClasses}>
       {isHome ? (
         <div className={styles.homeTitleContainer}>
-          <BrandLogo />
+          {/* <BrandLogo /> */}
+          <h1>{title}</h1>
           {description && (
             <Markdown text={description} className={styles.subtitle} />
           )}
-          <div className={styles.cta}>
-            <Button
-              style="primary"
-              href="https://onboarding.delta-dao.com/"
-              disableExternalLinkIndicator={true}
-            >
-              {'Get onboarded now'}
-            </Button>
-          </div>
           <div className={styles.logoContainer}>
             <a
               href="https://gaia-x.eu/community/lighthouse-projects/"

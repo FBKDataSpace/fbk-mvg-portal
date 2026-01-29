@@ -71,8 +71,10 @@ This provides an overview of the project structure, and points out specific chan
 
 - **Folder**: `src/components/header`
   - **Description**: Edit this folder to make changes to the headers.
-- **Folder**: `src/components/footer/Footer.tsx`
+  - `src/components/header/Menu.modules.css`
+- **Folder**: `src/components/footer`
   - **Description**: Edit this folder to make changes to the footers.
+  - `src/components/footer/Footer.tsx`
 
 #### Buttons
 
@@ -88,6 +90,9 @@ This provides an overview of the project structure, and points out specific chan
 
 - **File**: `content/site.json`
   - **Description**: Edit this file to change the main page content, including the main menu and title and links to Ecosystem
+
+- **File**: `src/components/@shared/Page/PageHeader.tsx`
+  - **Description**: Edit this for the title section of the main page
 
 #### Public Images
 
