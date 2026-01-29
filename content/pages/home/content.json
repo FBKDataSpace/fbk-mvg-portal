@@ -1,15 +1,18 @@
 {
-  "teaser": {
-    "title": "Pontus-X: Technical Data Sovereignty",
-    "text": "Pontus-X represents the next generation of data infrastructure: an **open, transparent and secure digital ecosystem**, where data and services can be made available, collated and shared in an environment of trust. The architecture of Pontus-X is based on Gaia-X and on the principle of decentralization."
-  },
   "paragraphs": [
     {
-      "title": "The Gaia-X Powered Ecosystem on DLT",
-      "body": "The principle of decentralization is a perfect fit for **Distributed Ledger Technology**. [Ocean Enterprise](https://www.oceanenterprise.io/) is a fully open-source technology stack, leveraging DLT and decentralization, aiming to give control back to the owners of data services. Pontus-X is built on top of [Oasis Network](https://oasisprotocol.org/) showcasing how future industrial digital service ecosystems work today.",
+      "title": "About FBK",
+      "body": "Fondazione Bruno Kessler (FBK) is a multidisciplinary research institution specializing in the fields of technology, innovation, the humanities and social sciences, based in Trento. Established by law by the Autonomous Province of Trento, Fondazione Bruno Kessler is a private entity whose mission is to promote and contribute to the advancement of knowledge with a focus on the fields of science and technology that allow for greater and more immediate economic and social benefits.",
+      "image": "/images/FBK_Povo_building.jpg",
       "cta": "Learn More",
-      "ctaTo": "https://docs.pontus-x.eu/docs/introduction/overview",
-      "image": "/images/ecosystem.webp"
+      "ctaTo": "https://www.fbk.eu/en/about-fbk/"
+    },
+    {
+      "title": "About AgrifoodTEF",
+      "body": "To foster sustainable and efficient food production AgrifoodTEF empowers innovators with validation tools needed to bridge the gap between their brightest ideas and successful market products.\n\nBuilt as a network of physical and digital facilities across Europe, the project provides services that help assess and validate third party AI and Robotics solutions in real-world conditions aiming to maximise impact from digitalisation of the agricultural sector..",
+      "image": "/images/TEF.png",
+      "cta": "Learn More",
+      "ctaTo": "https://agrifoodtef.eu/about-agrifoodtef"
     },
     {
       "title": "Compute-to-Data and its benefits",

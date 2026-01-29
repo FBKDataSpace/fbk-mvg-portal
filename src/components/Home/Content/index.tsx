@@ -23,14 +23,10 @@ interface HomeContentData {
 }
 
 export default function HomeContent(): ReactElement {
-  const { paragraphs, teaser }: HomeContentData = content
+  const { paragraphs } = content
 
   return (
     <div className={styles.container}>
-      <div className={styles.teaser}>
-        <h2>{teaser.title}</h2>
-        <Markdown text={teaser.text} />
-      </div>
       <div className={styles.paragraphs}>
         {paragraphs.map((paragraph, i) => (
           <div
@@ -50,9 +46,13 @@ export default function HomeContent(): ReactElement {
             <div className={styles.content}>
               <h2>{paragraph.title}</h2>
               <Markdown text={paragraph.body} />
-              <Button href={paragraph.ctaTo} style="primary">
-                {paragraph.cta}
-              </Button>
+              {paragraph.ctaTo ? (
+                <Button href={paragraph.ctaTo} style="primary">
+                  {paragraph.cta}
+                </Button>
+              ) : (
+                <div />
+              )}
             </div>
           </div>
         ))}

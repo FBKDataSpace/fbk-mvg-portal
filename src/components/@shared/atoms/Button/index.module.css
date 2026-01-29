@@ -45,10 +45,7 @@
 .primary,
 .primary:focus,
 .primary:active {
-  background-image: var(--button-primary-background);
-}
-.primary:hover {
-  background-image: var(--button-primary-hover-background);
+  background: var(--brand-fbk);
 }
 
 .ghost,
