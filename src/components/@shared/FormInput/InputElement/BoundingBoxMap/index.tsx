@@ -27,10 +27,10 @@ export default function BoundingBoxMap({ ...props }: InputProps): ReactElement {
         const wkt = `POLYGON((${sw.lng} ${sw.lat},${ne.lng} ${sw.lat},${ne.lng} ${ne.lat},${sw.lng} ${ne.lat},${sw.lng} ${sw.lat}))`
         helpers.setValue({
           wkt,
-          label: field.value?.label
+          label: field.value?.label || ''
         })
       } else {
-        helpers.setValue(undefined)
+        helpers.setValue({ wkt: '', label: field.value?.label || '' })
       }
     },
     [helpers, field.value?.label]
@@ -38,8 +38,8 @@ export default function BoundingBoxMap({ ...props }: InputProps): ReactElement {
 
   const handleClear = useCallback(() => {
     setBounds(null)
-    helpers.setValue(undefined)
-  }, [helpers])
+    helpers.setValue({ wkt: '', label: field.value?.label || '' })
+  }, [helpers, field.value?.label])
 
   useEffect(() => {
     if (field.value?.wkt && !bounds) {

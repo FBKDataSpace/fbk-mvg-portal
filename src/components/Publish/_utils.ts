@@ -77,9 +77,14 @@ function transformAgriMetadata(
 ): object | undefined {
   if (!formAgriMetadata) return undefined
 
+  const hasTemporalCoverage =
+    formAgriMetadata.temporalCoverage?.startDate ||
+    formAgriMetadata.temporalCoverage?.endDate
+
   const hasContent =
     formAgriMetadata.boundingBox?.wkt ||
-    formAgriMetadata.agrovocConcepts?.length > 0
+    formAgriMetadata.agrovocConcepts?.length > 0 ||
+    hasTemporalCoverage
 
   if (!hasContent) return undefined
 
@@ -89,7 +94,8 @@ function transformAgriMetadata(
       dct: 'http://purl.org/dc/terms/',
       rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
       skos: 'http://www.w3.org/2004/02/skos/core#',
-      geo: 'http://www.opengis.net/ont/geosparql#'
+      geo: 'http://www.opengis.net/ont/geosparql#',
+      xsd: 'http://www.w3.org/2001/XMLSchema#'
     },
     'dcat:theme': []
   }
@@ -119,6 +125,25 @@ function transformAgriMetadata(
         }
       })
     )
+  }
+
+  if (hasTemporalCoverage) {
+    const temporal: Record<string, unknown> = {
+      '@type': 'dct:PeriodOfTime'
+    }
+    if (formAgriMetadata.temporalCoverage.startDate) {
+      temporal['dcat:startDate'] = {
+        '@type': 'xsd:date',
+        '@value': formAgriMetadata.temporalCoverage.startDate
+      }
+    }
+    if (formAgriMetadata.temporalCoverage.endDate) {
+      temporal['dcat:endDate'] = {
+        '@type': 'xsd:date',
+        '@value': formAgriMetadata.temporalCoverage.endDate
+      }
+    }
+    agriMetadata['dct:temporal'] = temporal
   }
 
   return agriMetadata

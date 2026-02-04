@@ -22,6 +22,19 @@ export default function AgriMetadataFields(): ReactElement {
         component={Input}
         name="metadata.agriMetadata.agrovocConcepts"
       />
+      <Field
+        {...getFieldContent(
+          'temporalCoverageStart',
+          content.agriMetadata.fields
+        )}
+        component={Input}
+        name="metadata.agriMetadata.temporalCoverage.startDate"
+      />
+      <Field
+        {...getFieldContent('temporalCoverageEnd', content.agriMetadata.fields)}
+        component={Input}
+        name="metadata.agriMetadata.temporalCoverage.endDate"
+      />
     </>
   )
 }

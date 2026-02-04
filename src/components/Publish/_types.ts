@@ -111,4 +111,8 @@ export interface FormAgriMetadata {
     uri: string
     prefLabel: string
   }>
+  temporalCoverage?: {
+    startDate?: string
+    endDate?: string
+  }
 }

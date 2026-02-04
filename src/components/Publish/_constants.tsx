@@ -99,8 +99,15 @@ export const initialValues: FormPublishData = {
       serviceSD: { url: '' }
     },
     agriMetadata: {
-      boundingBox: undefined,
-      agrovocConcepts: []
+      boundingBox: {
+        wkt: '',
+        label: ''
+      },
+      agrovocConcepts: [],
+      temporalCoverage: {
+        startDate: '',
+        endDate: ''
+      }
     },
     saas: {
       paymentMode: SAAS_PAYMENT_MODE.SUBSCRIPTION
