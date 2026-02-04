@@ -148,6 +148,31 @@
       }
     ]
   },
+  "agriMetadata": {
+    "title": "AgriMetadata",
+    "fields": [
+      {
+        "name": "boundingBox",
+        "label": "Geographic Coverage",
+        "type": "boundingBoxMap",
+        "help": "Draw a bounding box on the map to define the geographic area covered by this dataset. Click the rectangle tool, then click and drag on the map.",
+        "placeholder": "Draw a bounding box on the map"
+      },
+      {
+        "name": "locationLabel",
+        "label": "Location Name",
+        "placeholder": "e.g. Trentino-Alto Adige, Italy",
+        "help": "Optional: Provide a human-readable name for the geographic area."
+      },
+      {
+        "name": "agrovocConcepts",
+        "label": "AGROVOC Concepts",
+        "type": "agrovocAutocomplete",
+        "help": "Search and select agricultural concepts from the FAO AGROVOC thesaurus. Start typing to search.",
+        "placeholder": "Search AGROVOC concepts..."
+      }
+    ]
+  },
   "services": {
     "title": "Access",
     "fields": [

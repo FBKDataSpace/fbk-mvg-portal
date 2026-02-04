@@ -22,6 +22,7 @@ import { getEncryptedFiles } from '@utils/provider'
 import slugify from 'slugify'
 import { algorithmContainerPresets } from './_constants'
 import {
+  FormAgriMetadata,
   FormConsumerParameter,
   FormPublishData,
   MetadataAlgorithmContainer
@@ -69,6 +70,58 @@ function dateToStringNoMS(date: Date): string {
 function transformTags(originalTags: string[]): string[] {
   const transformedTags = originalTags?.map((tag) => slugify(tag).toLowerCase())
   return transformedTags
+}
+
+function transformAgriMetadata(
+  formAgriMetadata: FormAgriMetadata
+): object | undefined {
+  if (!formAgriMetadata) return undefined
+
+  const hasContent =
+    formAgriMetadata.boundingBox?.wkt ||
+    formAgriMetadata.agrovocConcepts?.length > 0
+
+  if (!hasContent) return undefined
+
+  const agriMetadata: Record<string, unknown> = {
+    '@context': {
+      dcat: 'http://www.w3.org/ns/dcat#',
+      dct: 'http://purl.org/dc/terms/',
+      rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+      skos: 'http://www.w3.org/2004/02/skos/core#',
+      geo: 'http://www.opengis.net/ont/geosparql#'
+    },
+    'dcat:theme': []
+  }
+
+  if (formAgriMetadata.boundingBox?.wkt) {
+    const spatial: Record<string, unknown> = {
+      '@type': ['dct:Location', 'skos:Concept'],
+      'dcat:bbox': {
+        '@type': 'geo:wktLiteral',
+        '@value': formAgriMetadata.boundingBox.wkt
+      }
+    }
+    if (formAgriMetadata.boundingBox.label) {
+      spatial['skos:prefLabel'] = formAgriMetadata.boundingBox.label
+    }
+    agriMetadata['dct:spatial'] = spatial
+  }
+
+  if (formAgriMetadata.agrovocConcepts?.length > 0) {
+    agriMetadata['dcat:theme'] = formAgriMetadata.agrovocConcepts.map(
+      (concept) => ({
+        '@id': concept.uri,
+        '@type': 'skos:Concept',
+        'skos:prefLabel': {
+          '@value': concept.prefLabel,
+          '@language': 'en'
+        }
+      })
+    )
+  }
+
+  return agriMetadata
 }
 
 export function transformConsumerParameters(
@@ -151,6 +204,7 @@ export async function transformPublishFormToDdo(
     usesConsumerParameters,
     consumerParameters,
     gaiaXInformation,
+    agriMetadata,
     saas
   } = metadata
   const { access, files, links, providerUrl } = services[0]
@@ -209,6 +263,9 @@ export async function transformPublishFormToDdo(
         }),
         serviceSD: gaiaXInformation?.serviceSD
       },
+      ...(transformAgriMetadata(agriMetadata) && {
+        agriMetadata: transformAgriMetadata(agriMetadata)
+      }),
       ...(files[0].type === 'saas' && { saas: saasDetails })
     },
     ...(type === 'algorithm' &&

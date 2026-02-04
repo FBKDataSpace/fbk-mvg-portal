@@ -100,7 +100,7 @@ export function getWhitelistShould(): FilterTerm[] {
 }
 
 export function getDynamicPricingMustNot(): // eslint-disable-next-line camelcase
-  FilterTerm | undefined {
+FilterTerm | undefined {
   return allowDynamicPricing === 'true'
     ? undefined
     : getFilterTerm('price.type', 'pool')
@@ -122,8 +122,8 @@ export function generateBaseQuery(
     Object.hasOwn(e, 'term')
       ? Object.keys(e?.term)?.includes('metadata.type')
       : Object.hasOwn(e, 'terms')
-        ? Object.keys(e?.terms)?.includes('metadata.type')
-        : false
+      ? Object.keys(e?.terms)?.includes('metadata.type')
+      : false
   )
 
   const generatedQuery = {

@@ -12,6 +12,8 @@ import Nft from './Nft'
 import InputRadio from './Radio'
 import ContainerInput from '@shared/FormInput/InputElement/ContainerInput'
 import TagsAutoComplete from './TagsAutoComplete'
+import BoundingBoxMap from './BoundingBoxMap'
+import AgrovocAutocomplete from './AgrovocAutocomplete'
 import TabsFile from '@shared/atoms/TabsFile'
 import { extensions, oceanTheme } from '@utils/codemirror'
 import { ConsumerParameters } from './ConsumerParameters'
@@ -238,6 +240,10 @@ const InputElement = forwardRef(
         return <TagsAutoComplete {...field} {...props} />
       case 'credentials':
         return <Credentials {...field} {...props} />
+      case 'boundingBoxMap':
+        return <BoundingBoxMap {...field} {...props} />
+      case 'agrovocAutocomplete':
+        return <AgrovocAutocomplete {...field} {...props} />
       default:
         return prefix || postfix ? (
           <div

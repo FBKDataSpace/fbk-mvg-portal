@@ -41,6 +41,7 @@ export interface FormPublishData {
       PIIInformation?: GaiaXInformation2210['PIIInformation']
       serviceSD?: ServiceCredential
     }
+    agriMetadata: FormAgriMetadata
     saas: { paymentMode?: SAAS_PAYMENT_MODE }
     license?: string
     tags?: string[]
@@ -99,4 +100,15 @@ export interface FormConsumerParameter {
   default: string | boolean | number
   options?: { key: string; value: string }[]
   value?: string | boolean | number
+}
+
+export interface FormAgriMetadata {
+  boundingBox?: {
+    wkt: string
+    label?: string
+  }
+  agrovocConcepts: Array<{
+    uri: string
+    prefLabel: string
+  }>
 }
