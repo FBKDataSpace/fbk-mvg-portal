@@ -6,6 +6,7 @@ import removeMarkdown from 'remove-markdown'
 import Publisher from '@shared/Publisher'
 import AssetType from '@shared/AssetType'
 import NetworkName from '@shared/NetworkName'
+import Badge from '@shared/atoms/Badge'
 import styles from './index.module.css'
 import { getServiceByName } from '@utils/ddo'
 import { useUserPreferences } from '@context/UserPreferences'
@@ -23,10 +24,14 @@ export default function AssetTeaser({
   noPublisher,
   noDescription
 }: AssetTeaserProps): ReactElement {
-  const { name, type, description } = asset.metadata
+  const { name, type, description, additionalInformation } = asset.metadata
   const { datatokens } = asset
   const isCompute = Boolean(getServiceByName(asset, 'compute'))
   const accessType = isCompute ? 'compute' : 'access'
+  const hasDcatContext = Boolean(
+    additionalInformation?.['@context'] ||
+      additionalInformation?.agriMetadata?.['@context']
+  )
   const { owner } = asset.nft
   const { orders, allocated, price } = asset.stats
   const isUnsupportedPricing =
@@ -49,6 +54,9 @@ export default function AssetTeaser({
           <span className={styles.typeLabel}>
             {datatokens[0]?.symbol.substring(0, 9)}
           </span>
+          {hasDcatContext && (
+            <Badge label="DCAT" className={styles.dcatBadge} />
+          )}
         </aside>
         <header className={styles.header}>
           <Dotdotdot tagName="h1" clamp={3} className={styles.title}>
