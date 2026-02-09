@@ -23,6 +23,7 @@ import ServiceCredentialVisualizer from '@components/@shared/ServiceCredentialVi
 import Web3Feedback from '@components/@shared/Web3Feedback'
 import { useAccount } from 'wagmi'
 import DDODownloadButton from '@components/@shared/DDODownloadButton'
+import BoundingBoxPreview from '@components/@shared/BoundingBoxPreview'
 
 export default function AssetContent({
   asset
@@ -66,6 +67,11 @@ export default function AssetContent({
     isServiceCredentialVerified,
     asset.metadata?.additionalInformation?.gaiaXInformation?.serviceSD
   ])
+
+  const additionalInfo = asset.metadata?.additionalInformation
+  const bboxWkt =
+    additionalInfo?.agriMetadata?.['dct:spatial']?.['dcat:bbox']?.['@value'] ||
+    additionalInfo?.['dct:spatial']?.['dcat:bbox']?.['@value']
 
   return (
     <>
@@ -124,6 +130,7 @@ export default function AssetContent({
         </div>
 
         <div className={styles.actions}>
+          {bboxWkt && <BoundingBoxPreview wkt={bboxWkt} />}
           <AssetActions asset={asset} />
           {isOwner && isAssetNetwork && (
             <div className={styles.ownerActions}>

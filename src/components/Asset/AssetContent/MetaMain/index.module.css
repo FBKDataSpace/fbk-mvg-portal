@@ -13,7 +13,14 @@
 }
 
 .badgeContainer {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacer) / 2);
   padding: calc(var(--spacer) / 2);
+}
+
+.dcatBadge {
+  background: var(--brand-purple);
 }
 
 @media (min-width: 40rem) {

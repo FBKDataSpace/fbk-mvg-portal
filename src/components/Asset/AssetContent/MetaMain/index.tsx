@@ -3,6 +3,7 @@ import styles from './index.module.css'
 import MetaAsset from './MetaAsset'
 import MetaInfo from './MetaInfo'
 import Nft from '../Nft'
+import Badge from '@shared/atoms/Badge'
 import VerifiedBadge from '@components/@shared/VerifiedBadge'
 import { useAsset } from '@context/Asset'
 
@@ -22,6 +23,12 @@ export default function MetaMain({
     verifiedServiceProviderName
   } = useAsset()
 
+  const { additionalInformation } = asset.metadata
+  const hasDcatContext = Boolean(
+    additionalInformation?.['@context'] ||
+      additionalInformation?.agriMetadata?.['@context']
+  )
+
   return (
     <aside className={styles.meta}>
       <header className={styles.asset}>
@@ -36,8 +43,11 @@ export default function MetaMain({
             isServiceCredentialVerified && verifiedServiceProviderName
           }
         />
-        {(isVerifyingServiceCredential || isServiceCredentialVerified) && (
-          <div className={styles.badgeContainer}>
+        <div className={styles.badgeContainer}>
+          {hasDcatContext && (
+            <Badge label="DCAT" className={styles.dcatBadge} />
+          )}
+          {(isVerifyingServiceCredential || isServiceCredentialVerified) && (
             <VerifiedBadge
               isLoading={isVerifyingServiceCredential}
               isValid={isServiceCredentialVerified}
@@ -46,8 +56,8 @@ export default function MetaMain({
               apiVersion={serviceCredentialVersion}
               timestamp={isServiceCredentialVerified}
             />
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </aside>
   )
