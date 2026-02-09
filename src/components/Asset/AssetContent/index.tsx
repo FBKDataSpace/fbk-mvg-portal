@@ -24,6 +24,7 @@ import Web3Feedback from '@components/@shared/Web3Feedback'
 import { useAccount } from 'wagmi'
 import DDODownloadButton from '@components/@shared/DDODownloadButton'
 import BoundingBoxPreview from '@components/@shared/BoundingBoxPreview'
+import AgrovocTerms from '@components/@shared/AgrovocTerms'
 
 export default function AssetContent({
   asset
@@ -72,6 +73,9 @@ export default function AssetContent({
   const bboxWkt =
     additionalInfo?.agriMetadata?.['dct:spatial']?.['dcat:bbox']?.['@value'] ||
     additionalInfo?.['dct:spatial']?.['dcat:bbox']?.['@value']
+  const agrovocThemes =
+    additionalInfo?.agriMetadata?.['dcat:theme'] ||
+    additionalInfo?.['dcat:theme']
 
   return (
     <>
@@ -131,6 +135,7 @@ export default function AssetContent({
 
         <div className={styles.actions}>
           {bboxWkt && <BoundingBoxPreview wkt={bboxWkt} />}
+          <AgrovocTerms themes={agrovocThemes} />
           <AssetActions asset={asset} />
           {isOwner && isAssetNetwork && (
             <div className={styles.ownerActions}>
