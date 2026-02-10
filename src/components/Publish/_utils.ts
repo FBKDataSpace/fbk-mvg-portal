@@ -72,7 +72,7 @@ function transformTags(originalTags: string[]): string[] {
   return transformedTags
 }
 
-function transformAgriMetadata(
+export function transformAgriMetadata(
   formAgriMetadata: FormAgriMetadata
 ): object | undefined {
   if (!formAgriMetadata) return undefined
