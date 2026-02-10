@@ -140,9 +140,10 @@ This provides an overview of the project structure, and points out specific chan
 Check the Dockerfile is present, otherwise create
 
 ```
-FROM node:latest
+FROM node:22
 WORKDIR /app
-COPY package*.json .
+ENV HUSKY=0
+COPY package*.json ./
 RUN npm install npm@latest
 COPY . .
 CMD ["npm", "start"]
