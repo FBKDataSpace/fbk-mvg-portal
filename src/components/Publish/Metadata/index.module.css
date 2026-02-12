@@ -1,3 +1,9 @@
+.importRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacer);
+}
+
 .fieldWarning {
   composes: fieldWarning from '../index.module.css';
 }

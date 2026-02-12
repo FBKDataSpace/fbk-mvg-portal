@@ -135,5 +135,10 @@ module.exports = {
 
   cachingMicroserviceUrl:
     process.env.NEXT_PUBLIC_CACHING_MICROSERVICE_URL ||
-    'https://cache.registry.staging.pontus-x.eu'
+    'https://cache.registry.staging.pontus-x.eu',
+
+  // The url of the metadata importer service, used to import metadata from
+  // external catalogs (CKAN, GeoNetwork, STAC, etc.)
+  metadataImporterUri:
+    process.env.NEXT_PUBLIC_METADATA_IMPORTER_URI || 'http://localhost:5001'
 }

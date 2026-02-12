@@ -61,6 +61,7 @@ export interface AppConfig {
   showOnboardingModuleByDefault: boolean
   defaultTokenSymbol: string
   cachingMicroserviceUrl: string
+  metadataImporterUri: string
 }
 export interface SiteContent {
   siteTitle: string

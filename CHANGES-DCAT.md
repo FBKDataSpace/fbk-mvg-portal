@@ -64,7 +64,38 @@ AgriMetadata is stored in the DDO at `metadata.additionalInformation.agriMetadat
 }
 ```
 
-## Key Files
+## Metadata Importer
+
+Step 1 (Metadata) of the publish wizard includes an **Import Metadata** button that fetches metadata from external catalog sources via a dedicated importer microservice.
+
+Supported sources: CKAN, GeoNetwork, STAC catalogs.
+
+The button opens a modal where the user pastes a dataset URL. The portal POSTs it to the importer service:
+
+```
+POST {metadataImporterUri}/metadata
+Content-Type: application/json
+{"url": "https://example.com/dataset/..."}
+```
+
+The JSON response is displayed in the modal (or an error message on failure).
+
+### Importer Server URL
+
+Configured in `app.config.js` as `metadataImporterUri`:
+
+- **Environment variable**: `NEXT_PUBLIC_METADATA_IMPORTER_URI`
+- **Default**: `http://localhost:5001`
+
+### Key Files (Metadata Importer)
+
+- `src/components/Publish/Metadata/ImportMetadataModal.tsx` - Modal component (URL input, POST request, response display)
+- `src/components/Publish/Metadata/ImportMetadataModal.module.css` - Modal styles
+- `src/components/Publish/Metadata/index.tsx` - Import button wired into Step 1
+- `app.config.js` - `metadataImporterUri` config entry
+- `src/@context/MarketMetadata/_types.ts` - `AppConfig.metadataImporterUri` type
+
+## Key Files (AgriMetadata)
 
 - `src/components/Publish/AgriMetadata/index.tsx` - Form fields (shared by publish and edit)
 - `src/components/Publish/_utils.ts` - `transformAgriMetadata()` converts form values to DCAT JSON-LD

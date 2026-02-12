@@ -1,7 +1,8 @@
 import { BoxSelectionOption } from '@shared/FormInput/InputElement/BoxSelection'
 import Input from '@shared/FormInput'
+import Button from '@shared/atoms/Button'
 import { Field, useField, useFormikContext } from 'formik'
-import { ReactElement, useEffect } from 'react'
+import { ReactElement, useEffect, useState } from 'react'
 import content from '../../../../content/publish/form.json'
 import consumerParametersContent from '../../../../content/publish/consumerParameters.json'
 import { FormPublishData } from '../_types'
@@ -12,6 +13,7 @@ import styles from './index.module.css'
 import { algorithmContainerPresets } from '../_constants'
 import { useMarketMetadata } from '@context/MarketMetadata'
 import { getFieldContent } from '@utils/form'
+import ImportMetadataModal from './ImportMetadataModal'
 
 const assetTypeOptionsTitles = getFieldContent(
   'type',
@@ -20,6 +22,7 @@ const assetTypeOptionsTitles = getFieldContent(
 
 export default function MetadataFields(): ReactElement {
   const { siteContent } = useMarketMetadata()
+  const [showImportModal, setShowImportModal] = useState(false)
 
   // connect with Form state, use for conditional field rendering
   const { values, setFieldValue } = useFormikContext<FormPublishData>()
@@ -77,6 +80,81 @@ export default function MetadataFields(): ReactElement {
 
   return (
     <>
+      <div className={styles.importRow}>
+        <Button
+          size="small"
+          style="primary"
+          onClick={() => setShowImportModal(true)}
+        >
+          Import Metadata from external URL
+        </Button>
+      </div>
+      <ImportMetadataModal
+        isOpen={showImportModal}
+        onToggleModal={() => setShowImportModal(false)}
+        onApply={({ metadata: meta, services }) => {
+          // Step 1 — Metadata
+          if (meta?.name) {
+            setFieldValue('metadata.name', meta.name)
+            setFieldValue('metadata.nft.name', meta.name)
+          }
+          if (meta?.description) {
+            setFieldValue('metadata.description', meta.description)
+          }
+          if (meta?.type) {
+            setFieldValue('metadata.type', meta.type.toLowerCase())
+          }
+
+          // Step 2 — AgriMetadata
+          if (meta?.agriMetadata) {
+            const agri = meta.agriMetadata
+            if (agri.boundingBox) {
+              setFieldValue(
+                'metadata.agriMetadata.boundingBox.wkt',
+                agri.boundingBox.wkt || ''
+              )
+              setFieldValue(
+                'metadata.agriMetadata.boundingBox.label',
+                agri.boundingBox.label || ''
+              )
+            }
+            if (agri.agrovocConcepts?.length) {
+              // Importer returns plain strings; form expects {uri, prefLabel}
+              setFieldValue(
+                'metadata.agriMetadata.agrovocConcepts',
+                agri.agrovocConcepts.map((term) => ({
+                  uri: '',
+                  prefLabel: term
+                }))
+              )
+            }
+            if (agri.temporalCoverage) {
+              setFieldValue(
+                'metadata.agriMetadata.temporalCoverage.startDate',
+                agri.temporalCoverage.startDate || ''
+              )
+              setFieldValue(
+                'metadata.agriMetadata.temporalCoverage.endDate',
+                agri.temporalCoverage.endDate || ''
+              )
+            }
+          }
+
+          // Step 3 — Services: first file as primary, rest as links
+          if (services?.files?.length) {
+            const [primary, ...rest] = services.files
+            setFieldValue('services[0].files', [
+              { url: primary.url, type: 'url' }
+            ])
+            if (rest.length) {
+              setFieldValue(
+                'services[0].links',
+                rest.map((f) => ({ url: f.url, type: 'url' }))
+              )
+            }
+          }
+        }}
+      />
       <Field
         {...getFieldContent('nft', content.metadata.fields)}
         component={Input}
