@@ -18,6 +18,19 @@ Added support for agricultural metadata (AgriMetadata) following DCAT/DCAT-AP st
 | Temporal Coverage Start | Date             | Start date of the dataset's time range |
 | Temporal Coverage End   | Date             | End date of the dataset's time range   |
 
+## Autocomplete Data Sources
+
+| Field            | API                                                              | Notes                                                                                            |
+| ---------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| AGROVOC Concepts | [FAO AGROVOC REST API](https://agrovoc.fao.org/browse/rest/v1/)  | Searches the FAO thesaurus for agricultural terms. Min 2 chars.                                  |
+| Location Search  | [Nominatim (OpenStreetMap)](https://nominatim.openstreetmap.org) | Geocodes city/region names, returns bounding boxes. Min 3 chars. Free, rate-limited (1 req/sec). |
+
+The **Location Search** bar is embedded above the bounding box map. When a result is selected it automatically:
+
+1. Zooms the map to the location's bounding box
+2. Draws the corresponding rectangle on the map
+3. Populates the WKT value and Location Name fields
+
 ## Stored Format (DCAT JSON-LD)
 
 AgriMetadata is stored in the DDO at `metadata.additionalInformation.agriMetadata` as JSON-LD:
@@ -98,6 +111,8 @@ Configured in `app.config.js` as `metadataImporterUri`:
 ## Key Files (AgriMetadata)
 
 - `src/components/Publish/AgriMetadata/index.tsx` - Form fields (shared by publish and edit)
+- `src/components/@shared/FormInput/InputElement/BoundingBoxMap/LocationSearch.tsx` - Nominatim geocoding autocomplete
+- `src/components/@shared/FormInput/InputElement/AgrovocAutocomplete/index.tsx` - FAO AGROVOC term autocomplete
 - `src/components/Publish/_utils.ts` - `transformAgriMetadata()` converts form values to DCAT JSON-LD
 - `src/components/Asset/Edit/EditAgriMetadata.tsx` - Edit tab with reverse transform and submit
 - `src/components/Asset/Edit/index.tsx` - Tab registration

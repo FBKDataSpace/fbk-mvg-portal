@@ -20,14 +20,14 @@ export default function BoundingBoxMap({ ...props }: InputProps): ReactElement {
   const [bounds, setBounds] = useState<L.LatLngBounds | null>(null)
 
   const handleBoundsChange = useCallback(
-    (newBounds: L.LatLngBounds | null) => {
+    (newBounds: L.LatLngBounds | null, label?: string) => {
       if (newBounds) {
         const sw = newBounds.getSouthWest()
         const ne = newBounds.getNorthEast()
         const wkt = `POLYGON((${sw.lng} ${sw.lat},${ne.lng} ${sw.lat},${ne.lng} ${ne.lat},${sw.lng} ${ne.lat},${sw.lng} ${sw.lat}))`
         helpers.setValue({
           wkt,
-          label: field.value?.label || ''
+          label: label ?? field.value?.label ?? ''
         })
       } else {
         helpers.setValue({ wkt: '', label: field.value?.label || '' })

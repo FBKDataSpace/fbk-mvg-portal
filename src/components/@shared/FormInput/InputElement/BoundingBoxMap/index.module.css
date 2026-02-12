@@ -28,6 +28,10 @@
   font-size: var(--font-size-small);
 }
 
+.locationSearch {
+  margin-bottom: calc(var(--spacer) / 3);
+}
+
 .wktDisplay {
   display: flex;
   align-items: flex-start;
