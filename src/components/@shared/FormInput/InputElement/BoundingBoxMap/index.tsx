@@ -44,18 +44,31 @@ export default function BoundingBoxMap({ ...props }: InputProps): ReactElement {
   useEffect(() => {
     if (field.value?.wkt && !bounds) {
       const { wkt } = field.value
-      const match = wkt.match(
-        /POLYGON\(\(([^,]+) ([^,]+),([^,]+) ([^,]+),([^,]+) ([^,]+),([^,]+) ([^,]+),([^,]+) ([^)]+)\)\)/
-      )
-      if (match) {
-        const swLng = parseFloat(match[1])
-        const swLat = parseFloat(match[2])
-        const neLng = parseFloat(match[5])
-        const neLat = parseFloat(match[6])
-        if (typeof window !== 'undefined') {
-          import('leaflet').then((L) => {
-            setBounds(L.latLngBounds([swLat, swLng], [neLat, neLng]))
+      const coordsMatch = wkt.match(/POLYGON\s*\(\(([^)]+)\)\)/i)
+      if (coordsMatch) {
+        const pairs = coordsMatch[1]
+          .split(',')
+          .map((pair) => {
+            const parts = pair.trim().split(/\s+/)
+            return [parseFloat(parts[0]), parseFloat(parts[1])] as [
+              number,
+              number
+            ]
           })
+          .filter(([lng, lat]) => !isNaN(lng) && !isNaN(lat))
+
+        if (pairs.length >= 3) {
+          const lngs = pairs.map(([lng]) => lng)
+          const lats = pairs.map(([, lat]) => lat)
+          const swLng = Math.min(...lngs)
+          const swLat = Math.min(...lats)
+          const neLng = Math.max(...lngs)
+          const neLat = Math.max(...lats)
+          if (typeof window !== 'undefined') {
+            import('leaflet').then((L) => {
+              setBounds(L.latLngBounds([swLat, swLng], [neLat, neLng]))
+            })
+          }
         }
       }
     }
@@ -67,6 +80,11 @@ export default function BoundingBoxMap({ ...props }: InputProps): ReactElement {
         bounds={bounds}
         onBoundsChange={handleBoundsChange}
         onClear={handleClear}
+        initialSearch={
+          !field.value?.wkt && field.value?.label
+            ? field.value.label
+            : undefined
+        }
       />
       {field.value?.wkt && (
         <div className={styles.wktDisplay}>

@@ -11,6 +11,7 @@ interface MapWithDrawProps {
   bounds: L.LatLngBounds | null
   onBoundsChange: (bounds: L.LatLngBounds | null, label?: string) => void
   onClear: () => void
+  initialSearch?: string
 }
 
 function DrawControl({
@@ -92,7 +93,8 @@ function DrawControl({
 export default function MapWithDraw({
   bounds,
   onBoundsChange,
-  onClear
+  onClear,
+  initialSearch
 }: MapWithDrawProps): ReactElement {
   const featureGroupRef = useRef<L.FeatureGroup>(null)
   const mapRef = useRef<L.Map>(null)
@@ -146,7 +148,10 @@ export default function MapWithDraw({
 
   return (
     <div className={styles.mapWrapper}>
-      <LocationSearch onLocationSelect={handleLocationSelect} />
+      <LocationSearch
+        onLocationSelect={handleLocationSelect}
+        defaultInputValue={initialSearch}
+      />
       <MapContainer
         ref={mapRef}
         center={[46.0, 11.0]}

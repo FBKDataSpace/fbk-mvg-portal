@@ -17,7 +17,7 @@ export default async function handler(
 
   try {
     const response = await axios.post(
-      `${appConfig.metadataImporterUri}/metadata`,
+      `${appConfig.metadataImporterUri}/importer/metadata`,
       { url },
       { headers: { 'Content-Type': 'application/json' } }
     )

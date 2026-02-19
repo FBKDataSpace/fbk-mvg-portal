@@ -57,10 +57,12 @@ interface LocationSearchProps {
     bounds: { south: number; north: number; west: number; east: number },
     displayName: string
   ) => void
+  defaultInputValue?: string
 }
 
 export default function LocationSearch({
-  onLocationSelect
+  onLocationSelect,
+  defaultInputValue
 }: LocationSearchProps): ReactElement {
   const loadOptions = useCallback(
     (inputValue: string): Promise<LocationOption[]> => {
@@ -85,6 +87,7 @@ export default function LocationSearch({
       className={styles.locationSearch}
       cacheOptions
       defaultOptions={false}
+      defaultInputValue={defaultInputValue}
       loadOptions={loadOptions}
       menuPortalTarget={document.body}
       styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}

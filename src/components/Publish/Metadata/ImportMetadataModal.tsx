@@ -47,7 +47,7 @@ export default function ImportMetadataModal({
     try {
       const result = await axios.post(
         '/api/metadata-import',
-        { url },
+        { url: url.trim() },
         { headers: { 'Content-Type': 'application/json' } }
       )
       setResponse(result.data)
