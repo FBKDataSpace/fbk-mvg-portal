@@ -140,5 +140,7 @@ module.exports = {
   // The url of the metadata importer service, used to import metadata from
   // external catalogs (CKAN, GeoNetwork, STAC, etc.)
   metadataImporterUri:
-    process.env.NEXT_PUBLIC_METADATA_IMPORTER_URI || 'http://localhost:5001'
+    //process.env.NEXT_PUBLIC_METADATA_IMPORTER_URI || 'http://localhost:5001'
+    process.env.NEXT_PUBLIC_METADATA_IMPORTER_URI ||
+    'https://dataspace.fbk.eu/importer'
 }

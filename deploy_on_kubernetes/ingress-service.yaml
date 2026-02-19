@@ -6,7 +6,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: 'letsencrypt-prod'
     #ingress.kubernetes.io/rewrite-target: /
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    #nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/ssl-redirect: 'true'
     nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
 spec:
@@ -25,5 +25,12 @@ spec:
             backend:
               service:
                 name: marketplace-service
+                port:
+                  number: 80
+          - path: /importer
+            pathType: Prefix
+            backend:
+              service:
+                name: fbk-ddo-importer-service
                 port:
                   number: 80
