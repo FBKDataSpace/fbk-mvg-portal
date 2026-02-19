@@ -17,7 +17,7 @@ spec:
         - name: marketplace
           #imagePullPolicy: Never # For using local image
           imagePullPolicy: Always # For pulling from Docker Hub
-          image: digitaljazz/fbkds-marketplace:importer # Change to your image, I'm using personal docker hub repo atm
+          image: digitaljazz/fbkds-marketplace:importer-v2 # Change to your image, I'm using personal docker hub repo atm
           ports:
             - containerPort: 8000
 
