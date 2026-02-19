@@ -168,7 +168,7 @@ docker build -t "image repo and name" .
 ```
 
 <!--
-docker build -t digitaljazz/aftefds-marketplace .
+docker build -t digitaljazz/fbkds-marketplace:importer .
 -->
 
 Test run the docker image
@@ -178,7 +178,7 @@ docker run -dt -p 8000:8000 "image repo and name"
 ```
 
 <!--
-docker run -dt -p 8000:8000 aftefds-marketplace
+docker run -dt -p 8000:8000 digitaljazz/fbkds-marketplace:importer
 -->
 
 Upload the image to the repository, and use it for the kubernetes deployment
