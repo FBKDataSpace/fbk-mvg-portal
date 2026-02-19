@@ -86,7 +86,7 @@ export default function MetadataFields(): ReactElement {
           style="primary"
           onClick={() => setShowImportModal(true)}
         >
-          Import Metadata from external URL
+          Import Metadata from external URL (beta)
         </Button>
       </div>
       <ImportMetadataModal

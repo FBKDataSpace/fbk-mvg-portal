@@ -62,17 +62,25 @@ export default function ImportMetadataModal({
     }
   }
 
-  function handleApply() {
-    onApply(response)
-    handleClose()
-  }
-
   function handleClose() {
     setUrl('')
     setError(null)
     setResponse(null)
     setLoading(false)
     onToggleModal()
+  }
+
+  function handleApply() {
+    const footnote = `\n\nImported to the catalog from: ${url}`
+    const enriched: ImporterResponse = {
+      ...response,
+      metadata: {
+        ...response.metadata,
+        description: (response.metadata?.description ?? '') + footnote
+      }
+    }
+    onApply(enriched)
+    handleClose()
   }
 
   return (
