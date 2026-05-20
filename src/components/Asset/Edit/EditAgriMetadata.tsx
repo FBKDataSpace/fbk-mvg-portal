@@ -146,7 +146,7 @@ export default function EditAgriMetadata({
         return
       }
       await setMetadataTx.wait()
-      setSuccess('AgriMetadata successfully migrated to flat structure.')
+      setSuccess('Additional metadata successfully migrated to flat structure.')
     } catch (err) {
       setError((err as Error).message)
     } finally {
@@ -224,8 +224,8 @@ export default function EditAgriMetadata({
           <EditFeedback
             loading={
               isUpgrading
-                ? 'Migrating AgriMetadata to flat structure...'
-                : 'Updating asset with new AgriMetadata...'
+                ? 'Migrating additional metadata to flat structure...'
+                : 'Updating asset with new additional metadata...'
             }
             error={error}
             success={success}
@@ -247,7 +247,7 @@ export default function EditAgriMetadata({
                 onClick={handleUpgrade}
                 className={styles.upgradeButton}
               >
-                Upgrade AgriMetadata structure
+                Upgrade additional metadata structure
               </Button>
             )}
             <Form>

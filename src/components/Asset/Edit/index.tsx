@@ -36,7 +36,7 @@ export default function Edit({ uri }: { uri: string }): ReactElement {
       content: <EditMetadata asset={asset} />
     },
     {
-      title: 'Edit AgriMetadata',
+      title: 'Edit Additional Metadata',
       content: <EditAgriMetadata asset={asset} />
     },
     ...[

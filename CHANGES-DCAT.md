@@ -1,14 +1,15 @@
-# AgriMetadata (DCAT) Changes
+# DCAT Compatiblity changes to the UI
 
 ## Overview
 
-Added support for agricultural metadata (AgriMetadata) following DCAT/DCAT-AP standards. This includes:
+Added support for additional metadata following DCAT/DCAT-AP standards. This includes:
 
-- **Publishing**: Step 2 of the publish wizard collects AgriMetadata fields (geographic coverage, AGROVOC concepts, temporal coverage).
-- **Editing**: A new "Edit AgriMetadata" tab on the asset edit page allows owners to add or update AgriMetadata on existing assets, reusing the same form components from the publish flow.
-- **Display**: Asset detail pages show a bounding box map preview and AGROVOC term badges when AgriMetadata is present.
+- **Publishing**: Step 2 of the publish wizard collects additional metadata fields (geographic coverage, AGROVOC concepts, temporal coverage).
+- **Editing**: A new "Edit additional metadata" tab on the asset edit page allows owners to add or update additional metadata on existing assets, reusing the same form components from the publish flow.
+- **Display**: Asset detail pages show a bounding box map preview and AGROVOC term badges when additional metadata is present.
+- **DCAT Catalog**: A `/api/dcat/catalog` endpoint exposes all DCAT-enabled assets as a GeoDCAT-AP 3.0–compatible JSON-LD catalog.
 
-## AgriMetadata Fields
+## Additional Metadata Fields
 
 | Field                   | Type             | Description                            |
 | ----------------------- | ---------------- | -------------------------------------- |
@@ -33,10 +34,12 @@ The **Location Search** bar is embedded above the bounding box map. When a resul
 
 ## Stored Format (DCAT JSON-LD)
 
-AgriMetadata is stored in the DDO at `metadata.additionalInformation.agriMetadata` as JSON-LD:
+DCAT fields are stored **directly at the root of `metadata.additionalInformation`** as JSON-LD. There is no intermediate `agriMetadata` subkey.
 
 ```json
 {
+  "termsAndConditions": true,
+  "gaiaXInformation": { "...": "..." },
   "@context": {
     "dcat": "http://www.w3.org/ns/dcat#",
     "dct": "http://purl.org/dc/terms/",
@@ -77,6 +80,32 @@ AgriMetadata is stored in the DDO at `metadata.additionalInformation.agriMetadat
 }
 ```
 
+This flat structure allows external tools such as the GeoDCAT wrapper to discover and promote `dct:spatial` and `dcat:theme` directly from `additionalInformation` without any special-casing.
+
+### Legacy format (agriMetadata subkey)
+
+Assets published before this change store DCAT fields under a nested `agriMetadata` key:
+
+```json
+{
+  "additionalInformation": {
+    "agriMetadata": {
+      "@context": { "...": "..." },
+      "dct:spatial": { "...": "..." },
+      "dcat:theme": []
+    }
+  }
+}
+```
+
+The portal handles both formats:
+
+- **Display** (`AssetContent`, `BoundingBoxPreview`, `AgrovocTerms`) reads from root first, falling back to `agriMetadata`.
+- **Edit tab** pre-fills the form from whichever format is present; saving always writes the flat format.
+- **Upgrade button**: when an asset still uses the legacy subkey, an orange "Upgrade additional metadata structure" button appears on the Edit additional metadata tab. Clicking it migrates the data in place without requiring the owner to re-fill the form.
+- **DCAT badge**: a purple **DCAT** badge indicates the new flat format; an orange **DCAT** badge indicates the legacy `agriMetadata` subkey and signals that an upgrade is available.
+- **DCAT catalog endpoint** queries for both formats and reads fields from whichever is present.
+
 ## Metadata Importer
 
 Step 1 (Metadata) of the publish wizard includes an **Import Metadata** button that fetches metadata from external catalog sources via a dedicated importer microservice.
@@ -108,14 +137,18 @@ Configured in `app.config.js` as `metadataImporterUri`:
 - `app.config.js` - `metadataImporterUri` config entry
 - `src/@context/MarketMetadata/_types.ts` - `AppConfig.metadataImporterUri` type
 
-## Key Files (AgriMetadata)
+## Key Files (Additional Metadata)
 
 - `src/components/Publish/AgriMetadata/index.tsx` - Form fields (shared by publish and edit)
 - `src/components/@shared/FormInput/InputElement/BoundingBoxMap/LocationSearch.tsx` - Nominatim geocoding autocomplete
 - `src/components/@shared/FormInput/InputElement/AgrovocAutocomplete/index.tsx` - FAO AGROVOC term autocomplete
-- `src/components/Publish/_utils.ts` - `transformAgriMetadata()` converts form values to DCAT JSON-LD
-- `src/components/Asset/Edit/EditAgriMetadata.tsx` - Edit tab with reverse transform and submit
+- `src/components/Publish/_utils.ts` - `transformAgriMetadata()` converts form values to DCAT JSON-LD (flat root format)
+- `src/components/Asset/Edit/EditAgriMetadata.tsx` - Edit tab: reads both formats, saves flat format, exposes upgrade button for legacy assets
 - `src/components/Asset/Edit/index.tsx` - Tab registration
+- `src/components/Asset/AssetContent/index.tsx` - Reads `bboxWkt` and `agrovocThemes` from root or legacy subkey
+- `src/components/Asset/AssetContent/MetaMain/index.tsx` - Purple DCAT badge (flat) / orange DCAT badge (legacy)
+- `src/components/@shared/AssetTeaser/index.tsx` - Same badge logic on asset cards
+- `src/pages/api/dcat/catalog.ts` - DCAT catalog endpoint; queries and reads both formats
 - `content/publish/form.json` - Field labels and help text (agriMetadata section)
 
 ## Authors

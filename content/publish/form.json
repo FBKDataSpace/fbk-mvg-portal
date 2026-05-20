@@ -149,7 +149,7 @@
     ]
   },
   "agriMetadata": {
-    "title": "AgriMetadata",
+    "title": "Additional Metadata",
     "fields": [
       {
         "name": "boundingBox",
