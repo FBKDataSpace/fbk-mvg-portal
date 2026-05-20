@@ -4,6 +4,7 @@ import AgriMetadataFields from '@components/Publish/AgriMetadata'
 import { useAsset } from '@context/Asset'
 import { useAbortController } from '@hooks/useAbortController'
 import { Asset, LoggerInstance, Nft } from '@oceanprotocol/lib'
+import Button from '@shared/atoms/Button'
 import Web3Feedback from '@shared/Web3Feedback'
 import { decodeTokenURI, setNFTMetadataAndTokenURI } from '@utils/nft'
 import { Formik, Form } from 'formik'
@@ -81,6 +82,7 @@ export default function EditAgriMetadata({
 
   const [success, setSuccess] = useState<string>()
   const [error, setError] = useState<string>()
+  const [isUpgrading, setIsUpgrading] = useState(false)
   const hasFeedback = error || success
 
   const { autoWallet, isAutomationEnabled } = useAutomation()
@@ -99,12 +101,56 @@ export default function EditAgriMetadata({
     }
   }, [isAutomationEnabled, signer, autoWallet, accountId])
 
-  const storedAgriMetadata = asset?.metadata?.additionalInformation
-    ?.agriMetadata as Record<string, unknown> | undefined
+  const additionalInfo = asset?.metadata?.additionalInformation
+  const hasNestedAgriMetadata = Boolean(additionalInfo?.agriMetadata)
+  const storedAgriMetadata = (
+    additionalInfo?.['@context'] ? additionalInfo : additionalInfo?.agriMetadata
+  ) as Record<string, unknown> | undefined
 
   const initialValues: AgriMetadataFormValues = {
     metadata: {
       agriMetadata: reverseTransformAgriMetadata(storedAgriMetadata)
+    }
+  }
+
+  async function handleUpgrade() {
+    setIsUpgrading(true)
+    try {
+      const { agriMetadata, ...otherAdditionalInfo } =
+        asset.metadata?.additionalInformation || {}
+      const updatedMetadata = {
+        ...asset.metadata,
+        additionalInformation: {
+          ...otherAdditionalInfo,
+          ...(agriMetadata || {})
+        }
+      }
+      const updatedAsset: Asset = {
+        ...(asset as Asset),
+        version: '4.1.0',
+        metadata: updatedMetadata
+      }
+      delete (updatedAsset as AssetExtended).accessDetails
+      delete (updatedAsset as AssetExtended).datatokens
+      delete (updatedAsset as AssetExtended).stats
+
+      const setMetadataTx = await setNFTMetadataAndTokenURI(
+        updatedAsset,
+        accountIdToUse,
+        signerToUse,
+        decodeTokenURI(asset.nft.tokenURI),
+        newAbortController()
+      )
+      if (!setMetadataTx) {
+        setError(content.form.error)
+        return
+      }
+      await setMetadataTx.wait()
+      setSuccess('AgriMetadata successfully migrated to flat structure.')
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setIsUpgrading(false)
     }
   }
 
@@ -115,13 +161,15 @@ export default function EditAgriMetadata({
     try {
       const transformed = transformAgriMetadata(values.metadata.agriMetadata)
 
+      // Remove the legacy agriMetadata subkey and spread fields at root
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { agriMetadata: _removed, ...otherAdditionalInfo } =
+        asset.metadata?.additionalInformation || {}
       const updatedMetadata = {
         ...asset.metadata,
         additionalInformation: {
-          ...asset.metadata?.additionalInformation,
-          ...(transformed
-            ? { agriMetadata: transformed }
-            : { agriMetadata: undefined })
+          ...otherAdditionalInfo,
+          ...(transformed || {})
         }
       }
 
@@ -156,9 +204,9 @@ export default function EditAgriMetadata({
       )
       setSuccess(content.form.success)
       resetForm()
-    } catch (error) {
-      LoggerInstance.error(error.message)
-      setError(error.message)
+    } catch (err) {
+      LoggerInstance.error((err as Error).message)
+      setError((err as Error).message)
     }
   }
 
@@ -172,9 +220,13 @@ export default function EditAgriMetadata({
       }}
     >
       {({ isSubmitting }) =>
-        isSubmitting || hasFeedback ? (
+        isSubmitting || isUpgrading || hasFeedback ? (
           <EditFeedback
-            loading="Updating asset with new AgriMetadata..."
+            loading={
+              isUpgrading
+                ? 'Migrating AgriMetadata to flat structure...'
+                : 'Updating asset with new AgriMetadata...'
+            }
             error={error}
             success={success}
             setError={setError}
@@ -188,6 +240,16 @@ export default function EditAgriMetadata({
           />
         ) : (
           <>
+            {hasNestedAgriMetadata && (
+              <Button
+                style="primary"
+                size="small"
+                onClick={handleUpgrade}
+                className={styles.upgradeButton}
+              >
+                Upgrade AgriMetadata structure
+              </Button>
+            )}
             <Form>
               <AgriMetadataFields />
               <FormActions />

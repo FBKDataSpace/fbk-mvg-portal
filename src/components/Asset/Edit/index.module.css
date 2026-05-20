@@ -30,3 +30,9 @@
   margin-bottom: calc(var(--spacer) / 8);
   max-width: 50rem;
 }
+
+.upgradeButton {
+  margin-bottom: var(--spacer);
+  background: #e87d21;
+  border-color: #e87d21;
+}

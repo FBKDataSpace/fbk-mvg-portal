@@ -24,9 +24,9 @@ export default function MetaMain({
   } = useAsset()
 
   const { additionalInformation } = asset.metadata
-  const hasDcatContext = Boolean(
-    additionalInformation?.['@context'] ||
-      additionalInformation?.agriMetadata?.['@context']
+  const hasDcatRoot = Boolean(additionalInformation?.['@context'])
+  const hasDcatNested = Boolean(
+    additionalInformation?.agriMetadata?.['@context']
   )
 
   return (
@@ -44,8 +44,9 @@ export default function MetaMain({
           }
         />
         <div className={styles.badgeContainer}>
-          {hasDcatContext && (
-            <Badge label="DCAT" className={styles.dcatBadge} />
+          {hasDcatRoot && <Badge label="DCAT" className={styles.dcatBadge} />}
+          {hasDcatNested && (
+            <Badge label="DCAT" className={styles.dcatBadgeOrange} />
           )}
           {(isVerifyingServiceCredential || isServiceCredentialVerified) && (
             <VerifiedBadge

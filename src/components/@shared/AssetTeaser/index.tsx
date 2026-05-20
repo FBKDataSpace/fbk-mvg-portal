@@ -28,9 +28,9 @@ export default function AssetTeaser({
   const { datatokens } = asset
   const isCompute = Boolean(getServiceByName(asset, 'compute'))
   const accessType = isCompute ? 'compute' : 'access'
-  const hasDcatContext = Boolean(
-    additionalInformation?.['@context'] ||
-      additionalInformation?.agriMetadata?.['@context']
+  const hasDcatRoot = Boolean(additionalInformation?.['@context'])
+  const hasDcatNested = Boolean(
+    additionalInformation?.agriMetadata?.['@context']
   )
   const { owner } = asset.nft
   const { orders, allocated, price } = asset.stats
@@ -54,8 +54,9 @@ export default function AssetTeaser({
           <span className={styles.typeLabel}>
             {datatokens[0]?.symbol.substring(0, 9)}
           </span>
-          {hasDcatContext && (
-            <Badge label="DCAT" className={styles.dcatBadge} />
+          {hasDcatRoot && <Badge label="DCAT" className={styles.dcatBadge} />}
+          {hasDcatNested && (
+            <Badge label="DCAT" className={styles.dcatBadgeOrange} />
           )}
         </aside>
         <header className={styles.header}>

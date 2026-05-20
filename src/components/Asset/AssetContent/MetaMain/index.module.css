@@ -23,6 +23,10 @@
   background: var(--brand-purple);
 }
 
+.dcatBadgeOrange {
+  background: #e87d21;
+}
+
 @media (min-width: 40rem) {
   .meta {
     margin-left: calc(var(--spacer) * -1);

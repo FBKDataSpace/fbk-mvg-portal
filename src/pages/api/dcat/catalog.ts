@@ -31,7 +31,23 @@ function buildQuery(chainIds: number[]) {
     query: {
       bool: {
         filter: [
-          { exists: { field: 'metadata.additionalInformation.agriMetadata' } },
+          {
+            bool: {
+              should: [
+                {
+                  exists: {
+                    field: 'metadata.additionalInformation.agriMetadata'
+                  }
+                },
+                {
+                  exists: {
+                    field: 'metadata.additionalInformation.@context'
+                  }
+                }
+              ],
+              minimum_should_match: 1
+            }
+          },
           { terms: { chainId: chainIds } },
           { terms: { _index: getIndexForChainIds(chainIds) } },
           { term: { 'purgatory.state': false } },
@@ -50,9 +66,12 @@ const SERVICE_TYPE_FORMAT: Record<string, string> = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function assetToDataset(asset: any): Record<string, unknown> {
   const { id, metadata, nft, services } = asset
-  const agriMetadata = metadata?.additionalInformation?.agriMetadata as
-    | Record<string, unknown>
-    | undefined
+  const additionalInfo = metadata?.additionalInformation
+  const agriMetadata =
+    (additionalInfo?.agriMetadata as Record<string, unknown> | undefined) ??
+    (additionalInfo?.['@context']
+      ? (additionalInfo as Record<string, unknown>)
+      : undefined)
 
   const dataset: Record<string, unknown> = {
     '@type': 'dcat:Dataset',

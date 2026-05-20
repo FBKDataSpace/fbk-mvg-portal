@@ -288,9 +288,7 @@ export async function transformPublishFormToDdo(
         }),
         serviceSD: gaiaXInformation?.serviceSD
       },
-      ...(transformAgriMetadata(agriMetadata) && {
-        agriMetadata: transformAgriMetadata(agriMetadata)
-      }),
+      ...transformAgriMetadata(agriMetadata),
       ...(files[0].type === 'saas' && { saas: saasDetails })
     },
     ...(type === 'algorithm' &&
