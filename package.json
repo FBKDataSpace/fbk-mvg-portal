@@ -85,7 +85,7 @@
     "swr": "^2.3.7",
     "urql": "^3.0.3",
     "use-debounce": "^9.0.4",
-    "wagmi": "^0.12.12",
+    "wagmi": "^3.6.16",
     "yup": "^0.32.11"
   },
   "devDependencies": {
